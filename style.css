@@ -1,0 +1,132 @@
+* { box-sizing:border-box }
+body { margin:0; background:#e2cbb0; color:white; font-family:Georgia,serif }
+main {
+  min-height:max(100svh,660px); position:relative; overflow:hidden;
+  display:grid; place-items:center;
+  background:radial-gradient(ellipse at center,#fff6e8,#f1e2cc 56%,#d2b698);
+}
+.intro { min-height:100svh }
+.shop {
+  width:min(86vw,104svh,770px); aspect-ratio:1.42; position:relative;
+  container-type:inline-size; animation:shop 5.2s both;
+}
+.facade {
+  position:absolute; inset:0 0 15%; background:#936345;
+  border:1cqw solid #4a2c1c; box-shadow:0 2cqw 0 #cba76f,0 3cqw 0 #fff0c8,0 5cqw 4cqw #71513a66;
+}
+.facade h1 {
+  margin:1cqw; padding:1.6cqw 0; font:normal 5.2cqw Georgia,serif; text-align:center;
+  color:#fff4db; background:#462819; border:.55cqw double #edcf92;
+}
+.facade em { color:#f6cc77 }
+.canopy {
+  position:relative; z-index:1; margin:0 -3cqw; height:6cqw;
+  background:repeating-linear-gradient(90deg,#ffe7b5 0 6.5cqw,#a16e4d 6.5cqw 13cqw);
+  border-radius:1cqw 1cqw 0 0; box-shadow:0 1cqw 1cqw #4a2c1c55;
+}
+.canopy:after {
+  content:''; position:absolute; inset:95% 0 -45%; background:inherit;
+  mask:radial-gradient(ellipse at top,black 69%,transparent 71%) 0 0/6.5cqw 100%;
+}
+.boutique { position:absolute; inset:21cqw 3cqw 0; display:grid; grid-template-columns:1fr .94fr 1fr; gap:3cqw }
+.display,.entrance { border:.7cqw solid #eac688; border-radius:16cqw 16cqw 0 0; overflow:hidden }
+.display {
+  margin-bottom:3cqw; display:grid; place-items:center; border-bottom:1.8cqw solid #f7dba2;
+  background:linear-gradient(115deg,transparent 30%,#fff5 31% 35%,transparent 36%),radial-gradient(ellipse at top,#fff6d7,#d3c09a);
+}
+.display i { width:75%; height:78%; margin-top:12%; display:block }
+.jacket {
+  background:linear-gradient(90deg,#503324 47%,#fff9e4 47% 53%,#503324 53%);
+  clip-path:polygon(33% 5%,50% 30%,67% 5%,90% 14%,100% 76%,85% 78%,77% 39%,80% 94%,50% 88%,20% 94%,23% 39%,15% 78%,0 76%,10% 14%);
+}
+.gown {
+  background:linear-gradient(95deg,#85432b,#d89764 48%,#834529);
+  clip-path:polygon(31% 3%,50% 15%,69% 3%,73% 26%,63% 38%,98% 94%,50% 99%,2% 94%,37% 38%,27% 26%);
+}
+.entrance { background:radial-gradient(ellipse at top,#a3966e,#382117 65%); display:flex }
+.entrance:before,.entrance:after {
+  content:''; width:50%; background:linear-gradient(120deg,#cb9f79,#61412d);
+  border:.5cqw solid #efd39d; animation:slideDoor 5.2s both;
+}
+.entrance:after { animation-name:slideRight }
+@keyframes slideDoor { 0%,8%,92%,100% {translate:0} 27%,74% {translate:-100%} }
+@keyframes slideRight { 0%,8%,92%,100% {translate:0} 27%,74% {translate:100%} }
+@keyframes shop {
+  0% { opacity:0; transform:scale(1.04) }
+  6%,92% { opacity:1; transform:none }
+  100% { opacity:0; transform:scale(1.05) }
+}
+.couple {
+  position:absolute; width:41%; aspect-ratio: .78; left:50%; translate:-50% 0;
+  bottom:0; transform-origin:bottom; background:url('/walk.png') 0 0 / 400% 200%;
+  filter:drop-shadow(0 6px 5px #0008);
+}
+.entering { animation:walk 1s steps(4) infinite, enter 2.3s .15s both linear }
+.leaving { background-position-y:100%; animation:walk 1s steps(4) infinite, leave 2.35s 2.6s both linear }
+@keyframes walk { to { background-position-x:133.333333% } }
+@keyframes enter {
+  from { transform:translateY(8%) scale(1.04) }
+  82% { opacity:1 }
+  to { transform:translateY(-38%) scale(.48); opacity:0 }
+}
+@keyframes leave {
+  from { transform:translateY(-38%) scale(.48); opacity:0 }
+  18% { opacity:1 }
+  to { transform:translateY(7%) scale(1.04) }
+}
+.orbit {
+  position:absolute; width:min(78vw,1100px); height:max(485px,72svh);
+  border:1px solid #81553842; border-radius:50%; pointer-events:none;
+}
+.portrait {
+  position:absolute; width:min(12vw,11svh,124px); aspect-ratio:1/2;
+  offset-path:ellipse(50% 50% at 50% 50%); offset-rotate:0deg;
+  animation:circle 36s linear infinite;
+}
+.model {
+  height:100%; background:url('/poses.png') 0 var(--row) / 400% 200% no-repeat;
+  animation:pose 16s steps(4) var(--phase) infinite;
+}
+@keyframes circle { to { offset-distance:100% } }
+@keyframes pose { to { background-position-x:133.333333% } }
+section { text-align:center; animation:reveal .45s both }
+@keyframes reveal { from { opacity:0; translate:0 8px } }
+h2 {
+  margin:0 0 15px; font-size:clamp(36px,4.6vw,62px); font-weight:400;
+  letter-spacing:-.04em; color:#422719;
+  background:linear-gradient(115deg,#47291c,#744529 45%,#57331f 83%,#48291b);
+  background-clip:text; -webkit-text-fill-color:transparent;
+}
+.brand:first-child h2 { font:800 clamp(26px,3.2vw,44px) Arial,sans-serif; text-transform:uppercase; letter-spacing:.035em }
+.brand + .brand { margin-top:30px }
+.brand + .brand h2 { font-style:italic }
+nav { display:flex; justify-content:center; align-items:center; gap:10px }
+a { font:500 15px Arial,sans-serif; border-radius:32px; color:white; border:1px solid #855635; background:#533221 }
+a {
+  display:grid;
+  grid-template-columns:19px 1fr;
+  align-items:center;
+  column-gap:12px;
+  text-align:left;
+  width:190px;
+  padding:13px 18px;
+  text-decoration:none;
+}
+a:hover { background:#76492e }
+a svg { width:19px; height:19px }
+.whatsapp { margin:26px auto 0; background:#e2c09d; color:#3b2417 }
+.whatsapp:hover { background:#d7ac82 }
+.credit { filter:drop-shadow(0 1px 3px #432514); position:fixed; bottom:16px; right:16px; width:clamp(85px,10vw,132px); pointer-events:none }
+@media(max-width:760px) {
+  .orbit { width:84vw; height:max(505px,76svh) }
+  .portrait { width:min(14vw,9svh) }
+  nav { flex-direction:column; gap:7px }
+  nav a,.whatsapp { width:170px; padding:10px 15px; font-size:14px }
+  h2 { font-size:min(8vw,36px); margin-bottom:10px }
+  .brand:first-child h2 { font-size:min(5.6vw,28px) }
+  .brand + .brand,.whatsapp { margin-top:17px }
+}
+@media(prefers-reduced-motion:reduce) {
+  section { animation:none }
+  .model,.portrait { animation-play-state:paused }
+}
