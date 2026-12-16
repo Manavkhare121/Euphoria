@@ -3,8 +3,16 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const brands = [
-  { name: 'NK Garments', review: import.meta.env.VITE_NK_REVIEW, instagram: import.meta.env.VITE_NK_INSTAGRAM },
-  { name: 'Euphoria Closet', review: import.meta.env.VITE_EUPHORIA_REVIEW, instagram: import.meta.env.VITE_EUPHORIA_INSTAGRAM }
+  {
+    name: 'NK Garments',
+    review: import.meta.env.VITE_NK_REVIEW || 'https://search.google.com/local/writereview?placeid=ChIJAfl8za1DfDkRx9x1mIov4_I',
+    instagram: import.meta.env.VITE_NK_INSTAGRAM || 'https://www.instagram.com/nk_garment?fqnt=MW1kb2NmMHBjZ2Zqcg=='
+  },
+  {
+    name: 'Euphoria Closet',
+    review: import.meta.env.VITE_EUPHORIA_REVIEW || 'https://search.google.com/local/writereview?placeid=ChIJR3-QBklDfDkREsfqD3bEC70',
+    instagram: import.meta.env.VITE_EUPHORIA_INSTAGRAM || 'https://www.instagram.com/euphoriacloset_ec?knvt=MmljZjNpYTI1MWZs'
+  }
 ];
 
 function Intro({ finish }) {
@@ -44,11 +52,11 @@ function Gallery() {
       {brands.map(brand => <div className="brand" key={brand.name}>
         <h2>{brand.name}</h2>
         <nav aria-label={brand.name}>
-          <a href={brand.review || 'https://www.google.com/maps/search/' + encodeURIComponent(brand.name)} target="_blank" rel="noreferrer"><ServiceIcon name="Google"/>Google Review</a>
-          <a href={brand.instagram || 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(brand.name)} target="_blank" rel="noreferrer"><ServiceIcon name="Instagram"/>Instagram</a>
+          <a href={brand.review} target="_blank" rel="noreferrer"><ServiceIcon name="Google"/>Google Review</a>
+          <a href={brand.instagram} target="_blank" rel="noreferrer"><ServiceIcon name="Instagram"/>Instagram</a>
         </nav>
       </div>)}
-      <a className="whatsapp" href={import.meta.env.VITE_WHATSAPP || 'https://wa.me/?text=NK%20Garments%20%26%20Euphoria%20Closet'} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
+      <a className="whatsapp" href={import.meta.env.VITE_WHATSAPP || 'https://wa.me/919111121908'} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
     </section>
   </main>;
 }
