@@ -55,8 +55,9 @@ function Gallery() {
           <a href={brand.review} target="_blank" rel="noreferrer"><ServiceIcon name="Google"/>Google Review</a>
           <a href={brand.instagram} target="_blank" rel="noreferrer"><ServiceIcon name="Instagram"/>Instagram</a>
         </nav>
+        <a className="whatsapp" href={import.meta.env.VITE_WHATSAPP || 'https://wa.me/919111121908'} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
       </div>)}
-      <a className="whatsapp" href={import.meta.env.VITE_WHATSAPP || 'https://wa.me/919111121908'} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
+      
     </section>
   </main>;
 }
