@@ -5,11 +5,13 @@ import './style.css';
 const brands = [
   {
     name: 'NK Garments',
+    whatsapp: import.meta.env.VITE_WHATSAPP || 'https://chat.whatsapp.com/LgeubFc0Nm2ERfPjaDYZY8',
     review: import.meta.env.VITE_NK_REVIEW || 'https://search.google.com/local/writereview?placeid=ChIJAfl8za1DfDkRx9x1mIov4_I',
     instagram: import.meta.env.VITE_NK_INSTAGRAM || 'https://www.instagram.com/nk_garment?fqnt=MW1kb2NmMHBjZ2Zqcg=='
   },
   {
     name: 'Euphoria Closet',
+    whatsapp: 'https://chat.whatsapp.com/D46ryyHiaaR3Hr1voQFNCW',
     review: import.meta.env.VITE_EUPHORIA_REVIEW || 'https://search.google.com/local/writereview?placeid=ChIJR3-QBklDfDkREsfqD3bEC70',
     instagram: import.meta.env.VITE_EUPHORIA_INSTAGRAM || 'https://www.instagram.com/euphoriacloset_ec?knvt=MmljZjNpYTI1MWZs'
   }
@@ -55,7 +57,7 @@ function Gallery() {
           <a href={brand.review} target="_blank" rel="noreferrer"><ServiceIcon name="Google"/>Google Review</a>
           <a href={brand.instagram} target="_blank" rel="noreferrer"><ServiceIcon name="Instagram"/>Instagram</a>
         </nav>
-        <a className="whatsapp" href={import.meta.env.VITE_WHATSAPP || 'https://wa.me/919111121908'} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
+        <a className="whatsapp" href={brand.whatsapp} target="_blank" rel="noreferrer"><ServiceIcon name="WhatsApp"/>WhatsApp</a>
       </div>)}
       
     </section>
